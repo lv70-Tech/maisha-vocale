@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Commande vocale ESP8266</title>
+</head>
+<body>
+  <h2>Contrôle vocal</h2>
+  <button onclick="startVoice()">🎤 Parler</button>
+
+  <script>
+    function startVoice() {
+      const rec = new webkitSpeechRecognition();
+      rec.lang = 'fr-FR';
+      rec.onresult = function(e) {
+        const cmd = e.results[0][0].transcript.toLowerCase();
+        if (cmd.includes("salon on")) fetch("http://192.168.41.8/relay1/on");
+        else if (cmd.includes("salon off")) fetch("http://192.168.41.8/relay1/off");
+        else if (cmd.includes("chambre on")) fetch("http://192.168.41.8/relay2/on");
+        else if (cmd.includes("chambre off")) fetch("http://192.168.41.8/relay2/off");
+        else if (cmd.includes("cour on")) fetch("http://192.168.41.8/relay3/on");
+        else if (cmd.includes("cour off")) fetch("http://192.168.41.8/relay3/off");
+      };
+      rec.start();
+    }
+  </script>
+</body>
+</html>
